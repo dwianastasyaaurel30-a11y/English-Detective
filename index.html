@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+  <title>English Detective: Mystery of the Lost Words</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="screen-start" class="screen active">
+      <div class="floaters" aria-hidden="true">
+        <span style="left:6%;animation-delay:0s">Main Idea</span>
+        <span style="left:22%;animation-delay:2s">Synonym</span>
+        <span style="left:40%;animation-delay:4s">Vocabulary</span>
+        <span style="left:58%;animation-delay:1s">Antonym</span>
+        <span style="left:74%;animation-delay:3s">Reference</span>
+        <span style="left:88%;animation-delay:5s">Reading</span>
+      </div>
+      <div class="card hero">
+        <div class="hero-icons" aria-hidden="true">
+          <span class="detective">🕵️</span>
+          <span class="lens">🔍</span>
+        </div>
+        <p class="kicker">A Word Adventure for Students</p>
+        <h1>English Detective<span>Mystery of the Lost Words</span></h1>
+        <p class="lead">The Word Thief has stolen the town's words! Walk around the map, find the clues,
+          and answer English questions to solve the case.</p>
+        <div class="btn-row">
+          <button id="btnStart" class="btn btn-primary">▶ Start</button>
+          <button id="btnHow" class="btn btn-secondary">📖 How to Play</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO PLAY SCREEN ============ -->
+    <section id="screen-how" class="screen">
+      <div class="card how">
+        <h2>📖 How to Play</h2>
+        <p class="sub">Cara bermain</p>
+        <ol class="steps">
+          <li>
+            <span class="step-ico">🎮</span>
+            <div><b>Move the detective.</b> Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the
+              <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> arrow keys.<br>
+              <small>Gerakkan detektif dengan tombol WASD atau panah. Di HP/tablet, pakai joystick di layar.</small></div>
+          </li>
+          <li>
+            <span class="step-ico">❓</span>
+            <div><b>Find the clues.</b> Walk to the glowing yellow <b>?</b> marks on the map. There are 8 clues.<br>
+              <small>Temukan 8 petunjuk bertanda tanya yang bersinar.</small></div>
+          </li>
+          <li>
+            <span class="step-ico">📝</span>
+            <div><b>Answer the question.</b> Each clue has an English question about Main Idea, Vocabulary,
+              Synonym, Antonym, Reference, or Reading Comprehension. Click an answer or press <kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd>.<br>
+              <small>Jawab soal dengan klik pilihan atau tekan huruf/angka.</small></div>
+          </li>
+          <li>
+            <span class="step-ico">⭐</span>
+            <div><b>Earn points.</b> Correct on the 1st try = <b>20 points</b>. Correct on the 2nd try = <b>10 points</b>.
+              After two wrong answers, you see the right answer and get 0 points.<br>
+              <small>Benar di percobaan pertama 20 poin, kedua 10 poin.</small></div>
+          </li>
+          <li>
+            <span class="step-ico">🏆</span>
+            <div><b>Solve the case.</b> Collect all 8 clues to see your final score and detective rank.<br>
+              <small>Kumpulkan semua clue untuk melihat skor dan peringkatmu.</small></div>
+          </li>
+        </ol>
+        <div class="btn-row">
+          <button id="btnHowBack" class="btn btn-secondary">⬅ Back</button>
+          <button id="btnHowStart" class="btn btn-primary">▶ Start Game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAME SCREEN ============ -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-box">
+          <span class="hud-label">⭐ Score</span>
+          <span id="hudScore" class="hud-value">0</span>
+        </div>
+        <div class="hud-box hud-wide">
+          <span class="hud-label">🔍 Clues Found <b id="hudClues">0 / 8</b></span>
+          <div class="bar"><div id="hudBar" class="bar-fill"></div></div>
+          <div id="clueDots" class="dots"></div>
+        </div>
+        <div class="hud-box hud-small">
+          <button id="btnSound" class="icon-btn" title="Sound on/off">🔊</button>
+          <button id="btnQuit" class="icon-btn" title="Back to menu">🏠</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </div>
+      <div id="joy" class="joy" aria-label="Joystick"><div id="joyKnob" class="joy-knob"></div></div>
+      <p class="hint">Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys · Walk into a glowing <b>?</b> to open a clue</p>
+
+      <!-- QUESTION MODAL -->
+      <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mQuestion">
+        <div class="modal-card">
+          <div class="modal-head">
+            <span id="mTopic" class="badge"></span>
+            <span id="mPlace" class="place"></span>
+          </div>
+          <div id="mPassage" class="passage hidden"></div>
+          <h3 id="mQuestion"></h3>
+          <div id="mOptions" class="options"></div>
+          <div id="mFeedback" class="feedback hidden"></div>
+          <div class="btn-row">
+            <button id="mContinue" class="btn btn-primary hidden">Continue ➜</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ END SCREEN ============ -->
+    <section id="screen-end" class="screen">
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <div class="card end">
+        <div id="endEmoji" class="end-emoji">🏆</div>
+        <h2 id="endTitle">Case Closed!</h2>
+        <p id="endRank" class="rank"></p>
+        <p id="endMessage" class="lead"></p>
+        <div class="stats">
+          <div class="stat"><span id="finalScore">0</span><small>Total Score</small></div>
+          <div class="stat"><span id="finalCorrect">0 / 8</span><small>Correct Answers</small></div>
+          <div class="stat"><span id="finalPercent">0%</span><small>Accuracy</small></div>
+        </div>
+        <h3 class="review-title">Case Report</h3>
+        <ul id="endReview" class="review"></ul>
+        <div class="btn-row">
+          <button id="btnAgain" class="btn btn-primary">🔄 Play Again</button>
+          <button id="btnHome" class="btn btn-secondary">🏠 Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
